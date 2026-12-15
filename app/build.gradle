@@ -1,0 +1,33 @@
+plugins {
+    id 'java'
+}
+
+group = 'pomframework'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.51.0'
+    testImplementation 'org.testng:testng:7.12.0'
+    testImplementation 'org.apache.poi:poi-ooxml:5.5.1'
+    testImplementation 'com.aventstack:extentreports:5.1.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+tasks.named('test') {
+    useTestNG {
+        suites 'testng.xml'
+    }
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+    }
+}

@@ -1,0 +1,26 @@
+**/.gradle/
+**/build/
+
+# Java build files
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Test reports and screenshots
+test-output/
+reports/
+
+# Logs
+*.log
+
+# Private test credentials
+app/src/test/resources/testdata/TestData.xlsx
+
+
+# OS files
+.DS_Store
+Thumbs.db
