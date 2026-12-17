@@ -1,5 +1,5 @@
 
-package pomframework.tests;
+package pomframework.tests.settings.accountsTab;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;

@@ -1,5 +1,5 @@
 
-package pomframework.tests;
+package pomframework.tests.settings;
 
 import org.testng.Assert;
 import org.testng.annotations.Test;
