@@ -83,6 +83,19 @@ public class RedditAccountPage extends BasePage {
     @FindBy(css = "#settings-email-modal-rpl-modal-card button[slot='secondary-button']")
     private WebElement cancelEmailButton;
 
+    // Email update confirmation popup
+    @FindBy(id = "settings-email-modal-verify-rpl-modal-card")
+    private WebElement emailVerificationModal;
+
+    @FindBy(id = "settings-email-modal-verify-title")
+    private WebElement emailVerificationTitle;
+
+    @FindBy(id = "settings-email-modal-verify-desc")
+    private WebElement emailVerificationDescription;
+
+    @FindBy(css = "#settings-email-modal-verify-rpl-modal-card button[slot='primary-button']")
+    private WebElement emailVerificationGotItButton;
+
     public RedditAccountPage(WebDriver driver) {
         super(driver);
     }
@@ -198,20 +211,16 @@ public class RedditAccountPage extends BasePage {
     public void enterEmailUpdateDetails(
             String password, String email) {
 
-        WebElement passwordInput =
-                getActualEmailInput("password");
+        WebElement passwordInput = getActualEmailInput("password");
 
-        WebElement emailInput =
-                getActualEmailInput("email");
+        WebElement emailInput = getActualEmailInput("email");
 
-        WebElement visiblePassword =
-                waitUtils.waitForVisibility(passwordInput);
+        WebElement visiblePassword = waitUtils.waitForVisibility(passwordInput);
 
         visiblePassword.clear();
         visiblePassword.sendKeys(password);
 
-        WebElement visibleEmail =
-                waitUtils.waitForVisibility(emailInput);
+        WebElement visibleEmail = waitUtils.waitForVisibility(emailInput);
 
         visibleEmail.clear();
         visibleEmail.sendKeys(email);
@@ -228,35 +237,51 @@ public class RedditAccountPage extends BasePage {
 
     public String getEmailValidationErrorMessage() {
 
-    WebElement emailComponent = getEmailInputComponent("email");
+        WebElement emailComponent = getEmailInputComponent("email");
 
-    WebElement helperComponent = emailComponent.getShadowRoot()
-            .findElement(By.cssSelector(
-                    "faceplate-form-helper-text[name='email']"));
+        WebElement helperComponent = emailComponent.getShadowRoot()
+                .findElement(By.cssSelector(
+                        "faceplate-form-helper-text[name='email']"));
 
-    WebElement helperText = helperComponent.getShadowRoot()
-            .findElement(By.cssSelector("#helper-text"));
+        WebElement helperText = helperComponent.getShadowRoot()
+                .findElement(By.cssSelector("#helper-text"));
 
-    return waitUtils.waitForVisibility(helperText).getText();
-}
+        return waitUtils.waitForVisibility(helperText).getText();
+    }
 
     public boolean isEmailValidationErrorDisplayed() {
-    return !getEmailValidationErrorMessage().isBlank();
-}
+        return !getEmailValidationErrorMessage().isBlank();
+    }
     // Incorrect password validation
 
     public boolean isIncorrectPasswordErrorDisplayed() {
 
-    WebElement alertController = waitUtils.waitForVisibility(
-            driver.findElement(By.cssSelector("alert-controller")));
+        WebElement alertController = waitUtils.waitForVisibility(
+                driver.findElement(By.cssSelector("alert-controller")));
 
-    WebElement bannerController = alertController.getShadowRoot()
-            .findElement(By.cssSelector("banner-controller"));
+        WebElement bannerController = alertController.getShadowRoot()
+                .findElement(By.cssSelector("banner-controller"));
 
-    WebElement errorBanner = bannerController.getShadowRoot()
-            .findElement(By.cssSelector(
-                    "faceplate-banner[appearance='error'][msg='Incorrect password']"));
+        WebElement errorBanner = bannerController.getShadowRoot()
+                .findElement(By.cssSelector(
+                        "faceplate-banner[appearance='error'][msg='Incorrect password']"));
 
-    return waitUtils.waitForVisibility(errorBanner).isDisplayed();
-}
+        return waitUtils.waitForVisibility(errorBanner).isDisplayed();
+    }
+
+    public boolean isEmailVerificationModalDisplayed() {
+        return waitUtils.waitForVisibility(emailVerificationModal).isDisplayed();
+    }
+
+    public String getEmailVerificationTitle() {
+        return waitUtils.waitForVisibility(emailVerificationTitle).getText();
+    }
+
+    public String getEmailVerificationDescription() {
+        return waitUtils.waitForVisibility(emailVerificationDescription).getText();
+    }
+
+    public void clickEmailVerificationGotIt() {
+        waitUtils.waitForClickable(emailVerificationGotItButton).click();
+    }
 }
